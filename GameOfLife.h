@@ -18,6 +18,17 @@ protected:
 	
 	std::vector<int> board;
 
+	//History Storage
+	struct History {
+		std::vector<int> boardState;
+		int generationCount;
+	};
+
+	std::vector<History> generationHistory;
+
+	size_t maxGenerations{ 100 };
+
+
 	//Helpers
 	//helper lets us keep track of live neighbors with standard bounds
 	int countLiveNeighbors(int row, int col) const;
