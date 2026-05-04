@@ -10,12 +10,14 @@
 
 using namespace std;
 
+
 //CONTRUCTOR
-GameOfLife::GameOfLife(int width, int height, const std::string& gameString)
+GameOfLife::GameOfLife(int width, int height, const std::string& gameString, size_t saveGens)
 	: height(height), 
 	width(width),
 	currentGeneration(0), 
-	board(width * height)
+	board(width * height),
+	maxGenerations(saveGens)
 
 {
 	//make sure that height and width make sense or throws error
@@ -142,6 +144,23 @@ void GameOfLife::ToggleCell(int row, int col) {
 	int index = row * width + col;
 	ToggleCell(index);
 
+}
+
+
+void GameOfLife::savedCurrentGeneration() {
+	if (maxGenerations == 0) {
+		return;
+	}
+
+	if (generationHistory.size() >= maxGenerations) {
+		generationHistory.erase(generationHistory.begin());
+	}
+
+	History currentHistory;
+	currentHistory.boardState = board;
+	currentHistory.generationCount = currentGeneration;
+
+	generationHistory.push_back(currentHistory);
 }
 
 GameOfLife& GameOfLife::operator+=(int gens) {

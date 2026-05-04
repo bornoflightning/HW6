@@ -4,6 +4,7 @@
 #include <string>
 #include <vector>
 #include <memory>
+#include <cstddef>
 
 
 class GameOfLife {
@@ -33,6 +34,8 @@ protected:
 	//helper lets us keep track of live neighbors with standard bounds
 	int countLiveNeighbors(int row, int col) const;
 
+	void saveCurrentGeneration();
+
 public:
 
 	virtual ~GameOfLife() = default;
@@ -40,7 +43,7 @@ public:
 	//CONSTRUCTOR
 	//A constructor that takes the int width, int height, and a game string (a 1D representation of the grid).
 
-	GameOfLife(int width, int height, const std::string& gameString);
+	GameOfLife(int width, int height, const std::string& gameString, size_t saveGens = 100);
 
 	GameOfLife(const GameOfLife&) = default;
 

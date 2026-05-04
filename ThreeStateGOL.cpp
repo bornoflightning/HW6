@@ -10,8 +10,8 @@
 using namespace std;
 
 
-ThreeStateGOL::ThreeStateGOL(int width, int height, std::string gameBoard)
-	:GameOfLife(width, height, std::string(width* height, 'X'))
+ThreeStateGOL::ThreeStateGOL(int width, int height, std::string gameBoard, size_t saveGens)
+	:GameOfLife(width, height, std::string(width* height, 'X'), saveGens)
 {
 	if (width <= 0 || height <= 0) {
 		throw invalid_argument("Invalid board dimensions..");
@@ -41,6 +41,8 @@ ThreeStateGOL::ThreeStateGOL(int width, int height, std::string gameBoard)
 
 //Three State Rules
 void ThreeStateGOL::NextGen() {
+	saveCurrentGeneration();
+
 	std::vector<int> temporaryBoard(width * height);
 
 	for (int row = 0; row < height; ++row) {
@@ -95,6 +97,6 @@ std::shared_ptr<GameOfLife> ThreeStateGOL::clone() const {
 }
 
 //Factory
-std::shared_ptr<GameOfLife> makeThreeState(int width, int height, string gameBoard) {
-	return make_shared<ThreeStateGOL>(width, height, gameBoard);
+std::shared_ptr<GameOfLife> makeThreeState(int width, int height, string gameBoard, size_t saveGens) {
+	return make_shared<ThreeStateGOL>(width, height, gameBoard, saveGens);
 }

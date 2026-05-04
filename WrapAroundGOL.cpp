@@ -6,14 +6,16 @@
 
 using namespace std;
 
-WrapAroundGOL::WrapAroundGOL(int width, int height, std::string gameBoard)
-	: GameOfLife(width, height, gameBoard)
+WrapAroundGOL::WrapAroundGOL(int width, int height, std::string gameBoard, size_t saveGens)
+	: GameOfLife(width, height, gameBoard, saveGens)
 {
 
 }
 
 //Wrap Around rules for standard game 
 void WrapAroundGOL::NextGen() {
+    saveCurrentGeneration();
+
 	vector<int> temporaryBoard(width * height);
 
     for (int row = 0; row < height; ++row) {
@@ -70,6 +72,6 @@ shared_ptr<GameOfLife> WrapAroundGOL::clone() const{
 }
 
 //Factory
-shared_ptr<GameOfLife> makeWrapAround(int width, int height, std::string gameBoard) {
-    return make_shared<WrapAroundGOL>(width, height, gameBoard);
+shared_ptr<GameOfLife> makeWrapAround(int width, int height, std::string gameBoard, size_t saveGens) {
+    return make_shared<WrapAroundGOL>(width, height, gameBoard, saveGens);
 }
